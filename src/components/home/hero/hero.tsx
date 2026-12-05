@@ -1,5 +1,4 @@
 "use client";
-import Navbar from "./layout/header";
 import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
 import { gsap } from "gsap";
@@ -18,9 +17,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="grid grid-cols-1 w-screen min-h-screen relative">
-      {/* navbar */}
-      <Navbar />
+    <section className="grid grid-cols-1 w-screen min-h-screen  ">
 
       <div className="w-full min-h-[calc(100svh-80px)] grid grid-cols-2 items-end  ">
         {/* right section */}
@@ -68,19 +65,21 @@ export default function Hero() {
         </div>
 
         {/* left section */}
-        <div className="w-165 relative flex justify-center h-full items-start mb-2 ">
+        <div className="w-165 relative flex justify-center h-full items-start mb-2  ">
           <Image
-            src="https://res.cloudinary.com/c1831cid/image/upload/v1791352895/hero-chat-white.jpg"
+            src="https://res.cloudinary.com/c1831cid/image/upload/v1796441275/hero-image.webp"
             draggable={false}
             fill
             alt="Whisper chat illustration"
-            className="object-contain object-top translate-y-24"
+            className="object-contain object-top translate-y-24 "
             sizes="(max-width: 768px) 100vw, 50vw"
             preload
+
           />
         </div>
-        <div className="col-span-full h-32 w-full bg-indigo-200/10 flex justify-around  shadow-xs shadow-gray-200 items-center">
-          <SocialProofChips />
+        {/* social cheep */}
+        <div className="col-span-full h-32 w-full  flex justify-around  shadow-xs items-center">
+          {/* <SocialProofChips /> */}
         </div>
       </div>
     </section>
