@@ -1,54 +1,83 @@
+"use client";
+
 import Log from "./log";
 import Link from "next/link";
+import { motion, useScroll, useTransform } from "motion/react";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
+
+const navigationItems = [
+  { name: "About", link: "#" },
+  { name: "Features", link: "#" },
+  { name: "Reviews", link: "#" },
+  { name: "Plans", link: "#" },
+];
+
 export default function Navbar() {
-  const navigationItems = [
-    { name: "About", link: "#" },
-    { name: "Features", link: "#" },
-    { name: "reviews", link: "#" },
-    { name: "Plans", link: "#" },
-  ];
+  // const { scrollY } = useScroll();
 
+  // Navbar padding increases from 0px to 10px
+  // const paddingTop = useTransform(scrollY, [0, 100], ["0px", "20px"]);
+  // const paddingX = useTransform(scrollY, [0, 100], ["0px", "100px"]);
+  // const paddingY = useTransform(scrollY, [0, 100], ["0px", "100px"]);
+  // const blur = useTransform(scrollY, [0, 100], ["blur(20px)", ""]);
+  // const borderRadius = useTransform(scrollY, [0, 100], ["0px", "999px"]);
   return (
-    <div className="w-full h-full pl-24 pr-24 pt-4 sticky z-50 top-0 ">
-
-      <div className="grid grid-cols-12 p-2 gap-16   font-medium rounded-full  backdrop-blur-xs  shadow-neutral-50 shadow-[inset_1px_-4px_12px] border-b-[0.2px] border-t-[0.1px] border-neutral-50  ">
-
-        <div className="col-start-1 col-end-3 w-full border-l border-r rounded-full shadow-2xl flex justify-start pl-2  items-center inset-shadow-accent-foreground ">
-          <Log />
-        </div>
-        <ul
-          className=" 
-  flex col-start-4 col-end-10
-  justify-center items-center gap-18
-  px-4 py-2
-  text-sm font-medium text-gray-600
-"
+    <motion.header
+      // style={{
+      //   paddingTop: paddingTop,
+      //   paddingLeft: paddingX,
+      //   paddingRight: paddingY,
+      //   backdropFilter: blur,
+      //   borderRadius,
+      // }}
+      className="fixed top-0 left-0 z-50 w-full pt-6  px-24 pr-24"
+    >
+      <LiquidGlass
+        radius={999}
+        scale={48}
+        aberration={14}
+        bevelDepth={37}
+        frost={0.4}
+        tint={0.12}
+        className="w-full"
+      >
+        <nav
+          className="grid grid-cols-12 items-center gap-4  p-2 font-medium shadow-neutral-200 shadow-[inset_0px_-1px_5px]"
         >
-          {navigationItems.map((item, index) => (
-            <li key={index}>
-              <a
-                className="transition-colors hover:text-indigo-600 font-sans font-semibold"
-                href={item.link}
-              >
-                {item.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="flex col-start-11 col-end-12 justify-center gap-8 items-center font-sans font-semibold text-sm w-full ">
-          <button className="w-28  ml-4 rounded-full text-nowrap    p-2 px-6 hover:bg-indigo-100 hover:text-indigo-700 backdrop-blur-xs  ring ring-neutral-400 shadow-inner shadow-neutral-50 shadow-b-0 text-neutral-500 ">
-            Log in
-          </button>
-          <button className="text-nowrap text-white bg-indigo-600/80 hover:bg-indigo-600  rounded-full backdrop-blur-xl  ring ring-indigo-200 shadow-inner shadow-neutral-200 shadow-b-0 transition-all duration-200">
+          {/* Logo */}
+          <div className="col-span-3 w-28  flex items-center justify-center rounded-full border-x pl-2   shadow-sky-200 shadow-[inset_0px_-3px_12px] ">
+            <Log />
+          </div>
+
+          {/* Navigation Links */}
+          <ul className="col-span-6 flex items-center justify-center gap-8 px-4 py-2 text-sm font-semibold text-neutral-600">
+            {navigationItems.map((item) => (
+              <li key={item.name}>
+                <Link
+                  href={item.link}
+                  className="whitespace-nowrap transition-colors hover:text-indigo-600"
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          {/* Actions */}
+          <div className="col-span-3 flex items-center justify-end gap-4 text-sm font-semibold">
+            <button className="whitespace-nowrap rounded-full px-5 py-2 text-neutral-600 transition-colors bg-neutral-50 shadow-sm  hover:bg-indigo-100 hover:text-indigo-700">
+              Log in
+            </button>
+
             <Link
               href="/sign-up"
-              className=" mr-2 inline-flex items-center justify-center px-3 py-2 text-nowrap "
+              className="whitespace-nowrap rounded-full bg-indigo-600/80 px-4 py-2 text-white shadow-inner shadow-white/30 transition-colors hover:bg-indigo-600"
             >
               Get Started
             </Link>
-          </button>
-        </div>
-      </div>
-    </div>
+          </div>
+        </nav>
+      </LiquidGlass>
+    </motion.header>
   );
 }
